@@ -1,0 +1,657 @@
+/* ===================================================================  Variables   =================================================================== */
+:root{
+  --color-principal:#a855f7;
+  --color-secundario:#ec4899;
+  --color-texto:#1f2937;
+  --color-muted:#6b7280;
+  --bg:#f8f5fb;
+  --white:#ffffff;
+  --border:#e5e7eb;
+  --radius:12px;
+  --shadow:0 8px 24px rgba(17,24,39,.08);
+  --maxw:1200px;
+  --transaparente:#ffffff00;
+  --black:#000000; 
+}
+/* ===================================================================  Tipo de letra   =================================================================== */
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,"Noto Sans",sans-serif;
+  color:var(--color-texto);
+  background:var(--bg);
+  line-height:1.6;
+}
+img{max-width:100%;display:block}
+a{color:var(--color-principal);text-decoration:none}
+h1,h2,h3{color:var(--color-principal);margin-top:0}
+
+/* ===================================================================  NAV   =================================================================== */
+.navbar{
+  position: sticky; top:0; z-index:50;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 325px;
+    background: linear-gradient(180deg, #0070fb 0%, #7122d7 100%);
+  
+  box-shadow: 0 2px 10px rgba(0,0,0,.05);
+}
+  
+/* Logo como imagen */
+.logo-link{
+  display: inline-block;
+  text-decoration: none;
+  transition: all 0.4s ease;
+  position: relative;
+}
+
+/* Efecto hover: rotación + brillo */
+.logo-link:hover{
+  transform: rotate(5deg) scale(1.15);
+}
+
+/* Brillo alrededor al hover */
+.logo-link:hover .logo-img{
+  filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.8))
+          drop-shadow(0 0 30px rgba(168, 85, 247, 0.6));
+}
+
+/* Animación de pulso constante (brillo) */
+.logo-link{
+  animation: logoGlow 2s ease-in-out infinite;
+}
+
+@keyframes logoGlow{
+  0%, 100%{
+    box-shadow: 
+      0 0 20px rgba(168, 85, 247, 0.4),
+      0 0 40px rgba(236, 72, 153, 0.3),
+      0 0 60px rgba(168, 85, 247, 0.2);
+    transform: scale(1);
+  }
+  50%{
+    box-shadow: 
+      0 0 30px rgba(236, 72, 153, 0.6),
+      0 0 60px rgba(168, 85, 247, 0.5),
+      0 0 90px rgba(236, 72, 153, 0.4);
+    transform: scale(1.05);
+  }
+}
+
+/* Efecto hover: rotación + brillo máximo */
+.logo-link:hover{
+  transform: rotate(5deg) scale(1.2);
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 
+    0 0 40px rgba(255, 255, 255, 0.8),
+    0 0 80px rgba(168, 85, 247, 0.8),
+    0 0 120px rgba(236, 72, 153, 0.6),
+    0 0 160px rgba(168, 85, 247, 0.4);
+}
+
+/* Brillo en la imagen al hover */
+.logo-link:hover .logo-img{
+  filter: 
+    drop-shadow(0 0 20px rgba(255, 255, 255, 0.9))
+    drop-shadow(0 0 40px rgba(168, 85, 247, 0.7))
+    drop-shadow(0 0 60px rgba(236, 72, 153, 0.5));
+}
+
+/* Efecto active: al hacer clic */
+.logo-link:active{
+  transform: rotate(0) scale(1);
+  box-shadow: 
+    0 0 15px rgba(168, 85, 247, 0.3),
+    0 0 30px rgba(236, 72, 153, 0.2);
+}
+
+/* Estilo de la imagen */
+.logo-img{
+  height: 40px;
+  width: auto;
+  max-width: 150px;
+  display: block;
+  transition: filter 0.4s ease;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.3));
+}
+
+.logo-img:hover {
+    /* Un ligero zoom */
+    transform: scale(1.08); 
+    
+    /* Un suave resplandor o sombra (ajusta el color según tu fondo) */
+    filter: drop-shadow(0px 0px 8px rgba(255, 255, 255, 0.4));
+    
+    /* Un toque de brillo para que se vea más "nítido" */
+    filter: brightness(1.1); 
+}
+
+.logo-img{
+  height: 40px;              /* ← Altura del logo (ajusta según necesites) */
+  width: auto;               /* ← Mantén proporción original */
+  max-width: 150px;          /* ← Máximo ancho opcional */
+}
+
+.menu{display:flex;gap:50px;list-style:none;margin:0;padding:0}
+.menu a{color:var(--white);font-weight:500}
+.btn{
+  background:var(--negro); color:#fff;
+  padding:10px 16px; border-radius:999px; font-weight:600; display:inline-block;
+}
+
+/* =======================
+   MENU (enlaces)
+   ======================= */
+.menu{
+  display: flex;
+  gap: 22px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu li{
+  position: relative;
+}
+
+.menu a{
+  color: #fff;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+/* Efecto hover: cambia color + fondo */
+.menu a:hover{
+  background: rgba(34, 32, 32, 0);
+  color: #f3f4f6;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0);
+}
+
+/* Efecto active: al hacer clic */
+.menu a:active{
+  transform: translateY(0);
+  scale: 0.95;
+}
+
+/* Línea decorativa debajo al hover */
+.menu a::after{
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: #ffffff;
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.menu a:hover::after{
+  width: 100%;
+}
+
+
+/* =======================
+   BOTÓN WHATSAPP (btn)
+   ======================= */
+.btn{
+  background: #030303;
+  color: #ffffff;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-weight: 600;
+  display: inline-block;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Efecto hover: elevación + brillo */
+.btn:hover{
+  background: #000000;
+  color: #ffffff;
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 24px rgba(8, 8, 8, 0.6);
+}
+
+/* Efecto active: al hacer clic */
+.btn:active{
+  transform: translateY(-1px) scale(1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Animación de pulso constante (opcional) */
+.btn{
+  animation: pulsoBoton 2s infinite;
+}
+
+@keyframes pulsoBoton{
+  0%, 100% {
+    box-shadow: 0 4px 12px rgba(255, 255, 255, 0.4);
+  }
+  50% {
+    box-shadow: 0 4px 20px rgba(255, 255, 255, 0.6);
+  }
+}
+
+
+/* =======================
+   RESPONSIVE (móviles)
+   ======================= */
+@media (max-width: 680px){
+  .navbar{
+    padding: 12px 16px;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .menu{
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .menu a{
+    padding: 6px 10px;
+    font-size: 0.9rem;
+  }
+  
+  .btn{
+    padding: 8px 16px;
+    font-size: 0.9rem;
+  }
+}
+
+/* ===================================================================  Galeria   =================================================================== */
+
+/* =======================
+   VARIABLES
+   ======================= */
+:root{
+  --color-principal: #a855f7;
+  --color-secundario: #ec4899;
+  --color-texto: #1f2937;
+  --bg: #f8f5fb;
+  --white: #ffffff;
+  --radius: 12px;
+  --shadow: 0 8px 24px rgba(17, 24, 39, 0.08);
+  --gap: 10px;
+}
+
+/* =======================
+   titulo
+   ======================= */
+.panel h2{
+  text-align: center;
+  font-size: clamp(28px, 4vw, 44px);
+  color: var(--blacks);
+  margin: 0 0 30px 0;
+  font-weight: 800;
+  animation: fadeSlideUp 1s ease forwards;
+  opacity: 0;
+}
+/* Contenedor principal de la galería */
+.carrusel-container {
+    width: 100%;
+    max-width: 1000px; /* Puedes ajustar el ancho máximo que prefieras */
+    margin: 40px auto;
+    overflow: hidden;   /* Oculta las imágenes que están fuera de foco */
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    position: relative;
+}
+
+/* La fila que contiene todas las imágenes */
+.carrusel-track {
+    display: flex;
+    width: 100%;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1); /* Movimiento elegante */
+}
+
+/* Cada tarjeta del carrusel */
+.carrusel-item {
+    min-width: 100%; /* Cada elemento ocupa todo el ancho del contenedor */
+    position: relative;
+    box-sizing: border-box;
+}
+
+.carrusel-item img {
+    width: 100%;
+    height: 500px; /* Ajusta la altura fija de tus imágenes aquí */
+    object-fit: cover; /* Evita que la imagen se deforme */
+    display: block;
+}
+
+/* Texto superpuesto elegante */
+.carrusel-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 30px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+    color: #fff;
+    font-family: sans-serif;
+}
+
+.carrusel-info h3 {
+    margin: 0 0 300px 0;
+    font-size: 1.8rem;
+    margin: 500;               /* Eliminamos el margen de 400px */
+    font-size: 1.5rem;
+    color: #ffffff;          /* 🎨 Aquí cambias el color (Ej: Blurple de Discord) */
+    text-align: left;      /* Centrado horizontal del texto */
+
+    }
+
+    .carrusel-info2 {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 30px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+    color: #fff;
+    font-family: sans-serif;
+}
+
+.carrusel-info2 h3 {
+    margin: 0 0 20px 0;
+    font-size: 1.8rem;
+    margin: 500;               /* Eliminamos el margen de 400px */
+    font-size: 1.5rem;
+    color: #ffffff;          /* 🎨 Aquí cambias el color (Ej: Blurple de Discord) */
+    text-align: left;      /* Centrado horizontal del texto */
+
+    }
+
+      .carrusel-info3 {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 30px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+    color: #fff;
+    font-family: sans-serif;
+}
+
+.carrusel-info3 h3 {
+    margin: 0 0 40px 0;
+    font-size: 1.8rem;
+    margin: 900;               /* Eliminamos el margen de 400px */
+    font-size: 1.5rem;
+    color: #ffffff;          /* 🎨 Aquí cambias el color (Ej: Blurple de Discord) */
+    text-align: right;      /* Centrado horizontal del texto */
+
+    }
+/* ==
+/* =======================
+   GALERÍA MASONRY (Pinterest-style)
+   ======================= */
+.galeria-masonry{
+  column-count: 4;
+  }
+
+
+/* =======================
+   ITEMS DE LA GALERÍA
+   ======================= */
+.galeria-item{
+  break-inside: avoid;
+  margin-bottom: var(--gap);
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  cursor: pointer;
+  animation: fadeSlideUp 0.8s ease forwards;
+  opacity: 0;
+}
+
+/* Retardo para cada item (efecto cascada) */
+.galeria-item:nth-child(1){ animation-delay: 0.1s; }
+.galeria-item:nth-child(2){ animation-delay: 0.2s; }
+.galeria-item:nth-child(3){ animation-delay: 0.3s; }
+.galeria-item:nth-child(4){ animation-delay: 0.4s; }
+.galeria-item:nth-child(5){ animation-delay: 0.5s; }
+.galeria-item:nth-child(6){ animation-delay: 0.6s; }
+.galeria-item:nth-child(7){ animation-delay: 0.7s; }
+.galeria-item:nth-child(8){ animation-delay: 0.8s; }
+.galeria-item:nth-child(9){ animation-delay: 0.9s; }
+.galeria-item:nth-child(10){ animation-delay: 1s; }
+
+
+/* =======================
+   IMÁGENES
+   ======================= */
+.galeria-item img{
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.5s ease, filter 0.3s ease;
+}
+
+
+/* =======================
+   CLASES PARA ORIENTACIÓN
+   ======================= */
+
+/* Horizontal: ocupa todo el ancho */
+.galeria-item.horizontal{
+  column-span: all;
+  margin-bottom: 100px;
+  height: 600px;
+}
+
+/* =======================
+   OVERLAY (texto al hover)
+   ======================= */
+.galeria-overlay{
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+  color: var(--white);
+  opacity: 0;
+  transform: translateY(100%);
+  transition: all 0.4s ease;
+}
+
+.galeria-overlay h3{
+  font-size: 18px;
+  margin: 0 0 5px 0;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.galeria-overlay p{
+  font-size: 14px;
+  margin: 0;
+  opacity: 0.85;
+}
+
+
+/* =======================
+   EFECTOS HOVER
+   ======================= */
+.galeria-item:hover img{
+  transform: scale(1.1);
+  filter: brightness(0.8) contrast(1.1);
+}
+
+.galeria-item:hover .galeria-overlay{
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.galeria-item:active{
+  transform: scale(0.98);
+  box-shadow: 0 10px 30px rgba(168, 85, 247, 0.3);
+}
+
+
+/* =======================
+   ANIMACIÓN FADE + SLIDE
+   ======================= */
+@keyframes fadeSlideUp{
+  from{
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to{
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =======================
+   RESPONSIVE
+   ======================= */
+@media (max-width: 1200px){
+  .galeria-masonry{
+    column-count: 3;
+  }
+}
+
+@media (max-width: 900px){
+  .galeria-masonry{
+    column-count: 2;
+  }
+  
+  .panel h2{
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 600px){
+  .galeria-masonry{
+    column-count: 1;
+  }
+  
+  .panel{
+    padding: 20px;
+    margin: 20px auto;
+  }
+  
+  .panel h2{
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+  
+  .galeria-item{
+    margin-bottom: 10px;
+  }
+}
+
+
+/* =======================
+   EFECTO DE CARGA (lazy loading)
+   ======================= */
+.galeria-item img[loading="lazy"]{
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.galeria-item img[src]{
+  opacity: 1;
+}
+
+
+/* =======================
+   EFECTO DE BRILLO AL HOVER
+   ======================= */
+.galeria-item{
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0);
+  transition: box-shadow 0.3s ease;
+}
+
+.galeria-item:hover{
+  box-shadow: 
+    0 8px 24px rgba(46, 46, 46, 0.185),
+    0 12px 40px rgba(212, 0, 0, 0);
+}
+/* ===================================================================  Contenedores   =================================================================== */
+
+.container{ width:min(100%, var(--maxw)); margin-inline:auto; padding:0 16px; }
+.panel{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:28px;
+  margin:18px auto;
+}
+
+.container2{ width:min(100%, var(--maxw)); margin-inline:auto; padding:0 16px; }
+.panel2{
+  background: var(--white);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:28px;
+  margin:18px auto;
+}
+
+ /* ===================================================================  Redes   =================================================================== */
+
+.redes{
+  margin-top: 0px; display:flex; flex-wrap:wrap; gap:40px; justify-content: center; 
+}
+.social{
+  padding:10px 14px; border-radius:999px; color:#ffffff; font-weight:700; text-transform:capitalize;   
+}
+
+.social{
+  padding: 0;
+  border-radius: 999px;
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.social img{
+  width: 80px;
+  height: 80px;
+  display: block;
+}
+
+.social:hover{
+  transform: scale(1.1);
+}
+
+/* Sin fondo (iconos transparentes) */
+.fb, .ig, .tk, .be{
+  background: none;
+  padding: 0;
+}
+
+
+/* ===================================================================  Footer   =================================================================== */
+
+.footer{
+  text-align:center; color:var(--color-muted); padding:36px 16px;
+  
+}
+
+/* ===================================================================  Comando para adaptar pantallas a moviles   =================================================================== */
+@media (max-width:1024px){
+  .banner::before{
+    background:linear-gradient(90deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.35) 45%, rgba(0,0,0,0) 85%);
+  }
+  .tarjetas, .grid{ grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width:680px){
+  .navbar{ padding:12px 16px }
+  .menu{ gap:14px }
+  .banner{ min-height:520px }
+  .banner-texto{ padding:44px 7% }
+  .tarjetas, .grid{ grid-template-columns:1fr }
+  }
+
